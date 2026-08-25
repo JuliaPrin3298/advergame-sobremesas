@@ -31,6 +31,12 @@ function Spawner() {
     };
   }, []);
 
+  function removerSobremesa(id) {
+    setSobremesas((sobremesasAtuais) =>
+      sobremesasAtuais.filter((sobremesa) => sobremesa.id !== id)
+    );
+  }
+
   return (
     <>
       {sobremesas.map((sobremesa) => (
@@ -38,6 +44,7 @@ function Spawner() {
           key={sobremesa.id}
           x={sobremesa.x}
           velocidade={sobremesa.velocidade}
+          aoClicar={() => removerSobremesa(sobremesa.id)}
         />
       ))}
     </>
