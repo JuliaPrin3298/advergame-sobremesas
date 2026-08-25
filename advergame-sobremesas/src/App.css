@@ -7,3 +7,44 @@
 body {
   font-family: Arial, sans-serif;
 }
+
+.game {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-header {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #8b4513;
+  color: white;
+}
+
+.game-header h1 {
+  font-size: 28px;
+}
+
+.score {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.game-area {
+  position: relative;
+  flex: 1;
+  min-height: 600px;
+  overflow: hidden;
+  padding: 20px;
+  background: #fff5eb;
+}
+
+.instruction {
+  text-align: center;
+  color: #8b4513;
+  font-size: 18px;
+  font-weight: bold;
+}
