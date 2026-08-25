@@ -1,6 +1,12 @@
-function Sobremesa() {
+function Sobremesa({ x, velocidade }) {
   return (
-    <div className="sobremesa">
+    <div
+      className="sobremesa"
+      style={{
+        left: `${x}%`,
+        animationDuration: `${velocidade}s`,
+      }}
+    >
       🍩
     </div>
   );

@@ -6,7 +6,10 @@ function GameArea() {
     <section className="game-area">
       <Instruction />
 
-       <Sobremesa />
+      <Sobremesa
+        x={50}
+        velocidade={5}
+      />
     </section>
   );
 }
