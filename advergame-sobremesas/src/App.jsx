@@ -1,8 +1,12 @@
+import GameHeader from "./components/GameHeader";
+import GameArea from "./components/GameArea";
+
 function App() {
   return (
-    <div>
-      <h1>Advergame de Sobremesas</h1>
-    </div>
+    <main className="game">
+      <GameHeader />
+      <GameArea />
+    </main>
   );
 }
 
