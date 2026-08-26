@@ -2,12 +2,12 @@ import Instruction from "./Instruction";
 import Sobremesa from "./Sobremesa";
 import Spawner from "./Spawner";
 
-function GameArea() {
+function GameArea({ aumentarPontuacao }) {
   return (
     <section className="game-area">
       <Instruction />
 
-      <Spawner />
+      <Spawner aumentarPontuacao={aumentarPontuacao} />
 
      {/*  <Sobremesa
         x={50}

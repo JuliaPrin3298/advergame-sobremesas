@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Sobremesa from "./Sobremesa";
 
-function Spawner() {
+function Spawner({ aumentarPontuacao }) {
   const [sobremesas, setSobremesas] = useState([]);
 
   useEffect(() => {
@@ -35,6 +35,7 @@ function Spawner() {
     setSobremesas((sobremesasAtuais) =>
       sobremesasAtuais.filter((sobremesa) => sobremesa.id !== id)
     );
+    aumentarPontuacao();
   }
 
   return (

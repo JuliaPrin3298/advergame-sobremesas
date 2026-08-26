@@ -1,11 +1,11 @@
 import Score from "./Score";
 
-function GameHeader() {
+function GameHeader({ score }) {
   return (
     <header className="game-header">
       <h1>Candy Fall</h1>
 
-      <Score />
+      <Score score={score} />
     </header>
   );
 }

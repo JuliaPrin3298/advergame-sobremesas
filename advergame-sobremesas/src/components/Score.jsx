@@ -1,7 +1,7 @@
-function Score() {
+function Score({ score }) {
   return (
     <div className="score">
-      Pontos: <span>0</span>
+      Pontos: <span>{score}</span>
     </div>
   );
 }
