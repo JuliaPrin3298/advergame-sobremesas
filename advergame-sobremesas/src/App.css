@@ -70,3 +70,45 @@ body {
     top: 100%;
   }
 }
+
+.game-over {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  text-align: center;
+}
+
+.game-over h2 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.game-over p {
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.game-over button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+
+  background: #8b4513;
+  color: white;
+
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.game-over button:hover {
+  background: #6f350f;
+}
