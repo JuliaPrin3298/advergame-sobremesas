@@ -1,6 +1,8 @@
-function Sobremesa({ x, velocidade, aoClicar, aoTerminar }) {
+function Sobremesa({ x, velocidade, imagem, aoClicar, aoTerminar }) {
   return (
-    <div
+    <img
+      src={imagem}
+      alt="Sobremesa"
       className="sobremesa"
       style={{
         left: `${x}%`,
@@ -8,9 +10,7 @@ function Sobremesa({ x, velocidade, aoClicar, aoTerminar }) {
       }}
       onClick={aoClicar}
       onAnimationEnd={aoTerminar}
-    >
-      🍩
-    </div>
+    />
   );
 }
 

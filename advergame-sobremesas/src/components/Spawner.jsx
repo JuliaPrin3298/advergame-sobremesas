@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Sobremesa from "./Sobremesa";
+import { doces } from "../data/doces";
 
 function Spawner({ aumentarPontuacao, gameOver, encerrarJogo }) {
   const [sobremesas, setSobremesas] = useState([]);
@@ -14,10 +15,14 @@ function Spawner({ aumentarPontuacao, gameOver, encerrarJogo }) {
     let intervalo;
 
     const criarSobremesa = () => {
+        const doceAleatorio =
+    doces[Math.floor(Math.random() * doces.length)];
+    
       const novaSobremesa = {
         id: Date.now(),
         x: Math.random() * 90,
         velocidade: 4 + Math.random() * 4,
+        imagem: doceAleatorio,
       };
 
       setSobremesas((sobremesasAtuais) => [
@@ -61,6 +66,7 @@ function Spawner({ aumentarPontuacao, gameOver, encerrarJogo }) {
           velocidade={sobremesa.velocidade}
           aoClicar={() => removerSobremesa(sobremesa.id)}
           aoTerminar={() => sobremesaEscapou(sobremesa.id)}
+          imagem={sobremesa.imagem}
         />
       ))}
     </>
