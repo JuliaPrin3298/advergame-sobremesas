@@ -1,4 +1,4 @@
-function Sobremesa({ x, velocidade, aoClicar }) {
+function Sobremesa({ x, velocidade, aoClicar, aoTerminar }) {
   return (
     <div
       className="sobremesa"
@@ -7,6 +7,7 @@ function Sobremesa({ x, velocidade, aoClicar }) {
         animationDuration: `${velocidade}s`,
       }}
       onClick={aoClicar}
+      onAnimationEnd={aoTerminar}
     >
       🍩
     </div>

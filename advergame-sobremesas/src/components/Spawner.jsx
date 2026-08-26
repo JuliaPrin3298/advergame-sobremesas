@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
 import Sobremesa from "./Sobremesa";
 
-function Spawner({ aumentarPontuacao }) {
+function Spawner({ aumentarPontuacao, gameOver, encerrarJogo }) {
   const [sobremesas, setSobremesas] = useState([]);
 
   useEffect(() => {
+    if (gameOver) {
+      return;
+    }
+
     let intervalo;
 
     const criarSobremesa = () => {
@@ -29,14 +33,22 @@ function Spawner({ aumentarPontuacao }) {
     return () => {
       clearTimeout(intervalo);
     };
-  }, []);
+  }, [gameOver]);
 
   function removerSobremesa(id) {
     setSobremesas((sobremesasAtuais) =>
       sobremesasAtuais.filter((sobremesa) => sobremesa.id !== id)
     );
     aumentarPontuacao();
-  }
+}
+
+  function sobremesaEscapou(id) {
+    setSobremesas((sobremesasAtuais) =>
+        sobremesasAtuais.filter((sobremesa) => sobremesa.id !== id)
+    );
+
+    encerrarJogo();
+}
 
   return (
     <>
@@ -46,6 +58,7 @@ function Spawner({ aumentarPontuacao }) {
           x={sobremesa.x}
           velocidade={sobremesa.velocidade}
           aoClicar={() => removerSobremesa(sobremesa.id)}
+          aoTerminar={() => sobremesaEscapou(sobremesa.id)}
         />
       ))}
     </>
