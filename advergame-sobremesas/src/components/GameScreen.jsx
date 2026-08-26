@@ -9,9 +9,12 @@ function GameScreen({
   encerrarJogo,
   reiniciarJogo,
 }) {
+
   return (
     <>
-      <GameHeader score={score} />
+      <GameHeader
+        score={score}
+      />
 
       <GameArea
         aumentarPontuacao={aumentarPontuacao}
@@ -19,7 +22,10 @@ function GameScreen({
         encerrarJogo={encerrarJogo}
       />
 
-        {gameOver && <GameOver reiniciarJogo={reiniciarJogo} />}
+
+      {gameOver && (
+        <GameOver reiniciarJogo={reiniciarJogo} />
+      )}
     </>
   );
 }

@@ -152,3 +152,6 @@ body {
 .start-screen button:hover {
   background: #6f350f;
 }
+.start-screen button + button {
+  margin-top: 12px;
+}

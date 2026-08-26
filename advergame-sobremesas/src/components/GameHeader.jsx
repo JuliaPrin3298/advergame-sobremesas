@@ -6,6 +6,7 @@ function GameHeader({ score }) {
       <h1>Candy Fall</h1>
 
       <Score score={score} />
+
     </header>
   );
 }

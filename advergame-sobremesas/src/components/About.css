@@ -1,0 +1,93 @@
+.about {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.75);
+
+  padding: 20px;
+}
+
+.about-content {
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+
+  padding: 30px;
+
+  background: #fff5eb;
+  color: #8b4513;
+
+  border: 3px solid #8b4513;
+  border-radius: 12px;
+
+  text-align: center;
+  overflow-y: auto;
+}
+
+.about-content h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.about-content h3 {
+  font-size: 22px;
+  margin: 25px 0 20px;
+}
+
+.about-content p {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.credito {
+  margin-bottom: 20px;
+  padding: 15px;
+
+  border: 2px solid #8b4513;
+  border-radius: 8px;
+
+  background: white;
+}
+
+.credito h4 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.credito p {
+  margin-bottom: 8px;
+}
+
+.credito a {
+  color: #8b4513;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.credito a:hover {
+  color: #6f350f;
+}
+
+.about-content button {
+  padding: 12px 24px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #8b4513;
+  color: white;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.about-content button:hover {
+  background: #6f350f;
+}
