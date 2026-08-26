@@ -15,9 +15,11 @@ function Spawner({ aumentarPontuacao, gameOver, encerrarJogo }) {
     let intervalo;
 
     const criarSobremesa = () => {
-        const doceAleatorio =
-    doces[Math.floor(Math.random() * doces.length)];
-    
+      const doceAleatorio =
+        doces[Math.floor(Math.random() * doces.length)];
+
+      console.log("Imagem sorteada:", doceAleatorio);
+
       const novaSobremesa = {
         id: Date.now(),
         x: Math.random() * 90,
@@ -44,18 +46,23 @@ function Spawner({ aumentarPontuacao, gameOver, encerrarJogo }) {
 
   function removerSobremesa(id) {
     setSobremesas((sobremesasAtuais) =>
-      sobremesasAtuais.filter((sobremesa) => sobremesa.id !== id)
+      sobremesasAtuais.filter(
+        (sobremesa) => sobremesa.id !== id
+      )
     );
+
     aumentarPontuacao();
-}
+  }
 
   function sobremesaEscapou(id) {
     setSobremesas((sobremesasAtuais) =>
-        sobremesasAtuais.filter((sobremesa) => sobremesa.id !== id)
+      sobremesasAtuais.filter(
+        (sobremesa) => sobremesa.id !== id
+      )
     );
 
     encerrarJogo();
-}
+  }
 
   return (
     <>
@@ -64,9 +71,9 @@ function Spawner({ aumentarPontuacao, gameOver, encerrarJogo }) {
           key={sobremesa.id}
           x={sobremesa.x}
           velocidade={sobremesa.velocidade}
+          imagem={sobremesa.imagem}
           aoClicar={() => removerSobremesa(sobremesa.id)}
           aoTerminar={() => sobremesaEscapou(sobremesa.id)}
-          imagem={sobremesa.imagem}
         />
       ))}
     </>
