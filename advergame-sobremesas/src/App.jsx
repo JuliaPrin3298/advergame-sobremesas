@@ -38,6 +38,7 @@ function App() {
           aumentarPontuacao={aumentarPontuacao}
           gameOver={gameOver}
           encerrarJogo={encerrarJogo}
+          reiniciarJogo={reiniciarJogo}
         />
       )}
     </main>
