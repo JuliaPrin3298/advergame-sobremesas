@@ -9,6 +9,8 @@ function Spawner({ aumentarPontuacao, gameOver, encerrarJogo }) {
       return;
     }
 
+    setSobremesas([]);
+
     let intervalo;
 
     const criarSobremesa = () => {

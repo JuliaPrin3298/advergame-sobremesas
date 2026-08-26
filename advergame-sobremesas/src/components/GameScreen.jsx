@@ -1,11 +1,13 @@
 import GameHeader from "./GameHeader";
 import GameArea from "./GameArea";
+import GameOver from "./GameOver";
 
 function GameScreen({
   score,
   aumentarPontuacao,
   gameOver,
-  ativarGameOver,
+  encerrarJogo,
+  reiniciarJogo,
 }) {
   return (
     <>
@@ -14,8 +16,10 @@ function GameScreen({
       <GameArea
         aumentarPontuacao={aumentarPontuacao}
         gameOver={gameOver}
-        ativarGameOver={ativarGameOver}
+        encerrarJogo={encerrarJogo}
       />
+
+        {gameOver && <GameOver reiniciarJogo={reiniciarJogo} />}
     </>
   );
 }

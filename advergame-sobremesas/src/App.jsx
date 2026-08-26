@@ -1,7 +1,6 @@
 import { useState } from "react";
 import StartScreen from "./components/StartScreen";
 import GameScreen from "./components/GameScreen";
-import GameOver from "./components/GameOver";
 import "./App.css";
 
 function App() {
@@ -13,7 +12,7 @@ function App() {
     setScore((pontuacaoAtual) => pontuacaoAtual + 1);
   }
 
-  function ativarGameOver() {
+  function encerrarJogo() {
     setGameOver(true);
   }
 
@@ -38,12 +37,8 @@ function App() {
           score={score}
           aumentarPontuacao={aumentarPontuacao}
           gameOver={gameOver}
-          ativarGameOver={ativarGameOver}
+          encerrarJogo={encerrarJogo}
         />
-      )}
-
-      {gameOver && (
-        <GameOver reiniciarJogo={reiniciarJogo} />
       )}
     </main>
   );
