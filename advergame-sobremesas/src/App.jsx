@@ -1,36 +1,50 @@
 import { useState } from "react";
-import GameHeader from "./components/GameHeader";
-import GameArea from "./components/GameArea";
+import StartScreen from "./components/StartScreen";
+import GameScreen from "./components/GameScreen";
 import GameOver from "./components/GameOver";
 import "./App.css";
-
 
 function App() {
   const [score, setScore] = useState(0);
   const [gameOver, setGameOver] = useState(false);
+  const [jogoIniciado, setJogoIniciado] = useState(false);
 
   function aumentarPontuacao() {
     setScore((pontuacaoAtual) => pontuacaoAtual + 1);
   }
 
-  function encerrarJogo() {
+  function ativarGameOver() {
     setGameOver(true);
   }
 
+  function iniciarJogo() {
+    setJogoIniciado(true);
+  }
+
   function reiniciarJogo() {
-  setScore(0);
-  setGameOver(false);
-}
+    setScore(0);
+    setGameOver(false);
+    setJogoIniciado(true);
+  }
 
   return (
     <main className="game">
-      <GameHeader score={score} />
-      <GameArea aumentarPontuacao={aumentarPontuacao}
-      gameOver={gameOver}
-      encerrarJogo={encerrarJogo} />
+      {!jogoIniciado && (
+        <StartScreen iniciarJogo={iniciarJogo} />
+      )}
 
-      {gameOver && <GameOver reiniciarJogo={reiniciarJogo} />}
+      {jogoIniciado && (
+        <GameScreen
+          score={score}
+          aumentarPontuacao={aumentarPontuacao}
+          gameOver={gameOver}
+          ativarGameOver={ativarGameOver}
+        />
+      )}
 
+      {gameOver && (
+        <GameOver reiniciarJogo={reiniciarJogo} />
+      )}
     </main>
   );
 }

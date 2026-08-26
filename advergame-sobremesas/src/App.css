@@ -112,3 +112,43 @@ body {
 .game-over button:hover {
   background: #6f350f;
 }
+
+.start-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: #fff5eb;
+  color: #8b4513;
+  text-align: center;
+  padding: 20px;
+}
+
+.start-screen h1 {
+  font-size: 56px;
+  margin-bottom: 15px;
+}
+
+.start-screen p {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.start-screen button {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 8px;
+
+  background: #8b4513;
+  color: white;
+
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.start-screen button:hover {
+  background: #6f350f;
+}
